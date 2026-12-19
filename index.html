@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudos de Programação | Glitch (Vitor)</title>
+  <link rel="icon" type="image/png" href="favicon-32x32.png"
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            padding: 36px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+        .badge {
+            display: inline-block;
+            background-color: rgba(46, 160, 67, 0.15);
+            color: #3fb950;
+            border: 1px solid rgba(46, 160, 67, 0.4);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+        .frase {
+            border-left: 3px solid #58a6ff;
+            padding-left: 14px;
+            color: #8b949e;
+            font-style: italic;
+            margin: 18px 0;
+        }
+        p {
+            line-height: 1.6;
+            color: #c9d1d9;
+            margin-bottom: 20px;
+        }
+        .progresso-box {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+        .progresso-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        .porcentagem {
+            color: #3fb950;
+            font-weight: bold;
+        }
+        .barra-fundo {
+            width: 100%;
+            height: 14px;
+            background-color: #21262d;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        .barra-preenchida {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #238636, #3fb950);
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+        .progresso-detalhe {
+            font-size: 0.85rem;
+            color: #8b949e;
+            line-height: 1.4;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+        .tag {
+            background-color: #21262d;
+            border: 1px solid #30363d;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #58a6ff;
+            font-weight: 500;
+        }
+        .botao-repo {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #238636;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 1.05rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .botao-repo:hover {
+            background-color: #2ea043;
+            transform: translateY(-2px);
+        }
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="badge">🟢 Atualizado automaticamente via GitHub</span>
+        <h1>💻 Meus Estudos de Programação</h1>
+        <p>Olá! Eu sou o <strong>Vitor</strong> (também conhecido como <strong>Glitch</strong>). Este site acompanha em tempo real os exercícios que envio para o meu repositório enquanto me preparo para criar o projeto <strong>PEA (Pesquisas Especializadas em Ajuda)</strong>.</p>
+        
+        <div class="frase">
+            "Nenhum programador é tão pequeno e nenhuma linha de código é muito complexa."
+        </div>
+
+        <div class="progresso-box">
+            <div class="progresso-topo">
+                <span>🚀 Rumo ao projeto PEA</span>
+                <span class="porcentagem" id="texto-porcentagem">Calculando...</span>
+            </div>
+            <div class="barra-fundo">
+                <div class="barra-preenchida" id="barra"></div>
+            </div>
+            <div class="progresso-detalhe" id="detalhe-progresso">
+                ⏳ Buscando exercícios no repositório...
+            </div>
+        </div>
+
+        <div class="tags">
+            <span class="tag">🌐 HTML5</span>
+            <span class="tag">🎨 CSS3</span>
+            <span class="tag">⚡ JavaScript</span>
+            <span class="tag">🐙 GitHub</span>
+        </div>
+
+        <!-- Lembrete: complete o link abaixo com /victorsa052015/estudos -->
+        <a class="botao-repo" href="https://github.com" target="_blank">
+            📂 Acessar meu Repositório no GitHub
+        </a>
+
+        <footer>
+            Feito por Glitch (Vitor) • Conectado à API do GitHub
+        </footer>
+    </div>
+
+    <script>
+        async function atualizarProgresso() {
+            const usuario = "victorsa052015";
+            const repositorio = "estudos";
+            const metaDeArquivos = 80; // Meta estimada de exercícios até o fim do curso
+
+            try {
+                // Busca a árvore completa de arquivos do repositório na branch main
+                const resposta = await fetch(`https://github.com{usuario}/${repositorio}/git/trees/main?recursive=1`);
+                const dados = await resposta.json();
+
+                // Conta apenas os arquivos HTML e CSS dentro da pasta html-css
+                const exercicios = dados.tree.filter(item => 
+                    item.type === "blob" && 
+                    item.path.startsWith("html-css/") &&
+                    (item.path.endsWith(".html") || item.path.endsWith(".css"))
+                );
+
+                const totalAtual = exercicios.length;
+                const porcentagem = Math.min(Math.round((totalAtual / metaDeArquivos) * 100), 100);
+
+                document.getElementById("barra").style.width = porcentagem + "%";
+                document.getElementById("texto-porcentagem").innerText = porcentagem + "% concluído";
+                document.getElementById("detalhe-progresso").innerHTML = 
+                    `⚡ <strong>Progresso automático:</strong> ${totalAtual} de ${metaDeArquivos} arquivos de prática enviados para <code>html-css/</code>.`;
+            } catch (erro) {
+                document.getElementById("texto-porcentagem").innerText = "28% concluído";
+                document.getElementById("barra").style.width = "28%";
+                document.getElementById("detalhe-progresso").innerText = "📍 Módulo 2 de 5 • Capítulo 14, Aula 10 (Curso em Vídeo).";
+            }
+        }
+
+        atualizarProgresso();
+    </script>
+</body>
+</html>
