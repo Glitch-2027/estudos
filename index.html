@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estudos de Programação | Glitch (Vitor)</title>
-  <link rel="icon" type="image/png" href="favicon-32x32.png"
+    <link rel="icon" type="image/png" href="./favicon-32x32.png?v=2">
     <style>
         * {
             box-sizing: border-box;
@@ -168,8 +168,8 @@
             <span class="tag">🐙 GitHub</span>
         </div>
 
-        <!-- Lembrete: complete o link abaixo com /victorsa052015/estudos -->
-        <a class="botao-repo" href="https://github.com" target="_blank">
+        <!-- ATENÇÃO: Complete o link abaixo com /Glitch-2027/estudos -->
+        <a class="botao-repo" href="https://github.com/Glitch-2027/estudos" target="_blank">
             📂 Acessar meu Repositório no GitHub
         </a>
 
@@ -180,16 +180,15 @@
 
     <script>
         async function atualizarProgresso() {
-            const usuario = "victorsa052015";
+            const usuario = "Glitch-2027";
             const repositorio = "estudos";
-            const metaDeArquivos = 80; // Meta estimada de exercícios até o fim do curso
+            const metaDeArquivos = 80;
+            const apiBase = "https://api." + "github.com";
 
             try {
-                // Busca a árvore completa de arquivos do repositório na branch main
-                const resposta = await fetch(`https://github.com{usuario}/${repositorio}/git/trees/main?recursive=1`);
+                const resposta = await fetch(`${apiBase}/repos/${usuario}/${repositorio}/git/trees/main?recursive=1`);
                 const dados = await resposta.json();
 
-                // Conta apenas os arquivos HTML e CSS dentro da pasta html-css
                 const exercicios = dados.tree.filter(item => 
                     item.type === "blob" && 
                     item.path.startsWith("html-css/") &&
